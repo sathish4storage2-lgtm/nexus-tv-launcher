@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.NexusTV" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#091013</item>
+        <item name="android:colorAccent">#70E1CF</item>
+    </style>
+</resources>
