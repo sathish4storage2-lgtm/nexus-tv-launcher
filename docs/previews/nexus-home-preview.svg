@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1513"/><stop offset="1" stop-color="#091013"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20332E"/><stop offset="1" stop-color="#172421"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1080" cy="40" r="180" fill="#70E1CF" opacity=".035"/>
+  <text x="72" y="94" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="46" font-weight="700">Nexus</text>
+  <text x="72" y="132" fill="#B6C5C2" font-family="Arial, sans-serif" font-size="20">Private • Fast • Simple</text>
+  <rect x="1080" y="62" rx="20" width="128" height="44" fill="#70E1CF" opacity=".16" stroke="#70E1CF" stroke-opacity=".32"/>
+  <text x="1144" y="91" text-anchor="middle" fill="#70E1CF" font-family="Arial, sans-serif" font-size="16" font-weight="700">LOCAL</text>
+  <text x="72" y="205" fill="#B6C5C2" font-family="Arial, sans-serif" font-size="18" font-weight="700">APPS</text>
+
+  <g>
+    <rect x="72" y="238" rx="30" width="218" height="238" fill="url(#shine)" stroke="#70E1CF" stroke-width="4"/>
+    <rect x="98" y="264" rx="20" width="78" height="78" fill="#70E1CF" opacity=".14"/>
+    <text x="137" y="318" text-anchor="middle" fill="#70E1CF" font-family="Arial, sans-serif" font-size="42" font-weight="700">P</text>
+    <text x="98" y="420" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25">Prime Video</text>
+
+    <rect x="310" y="238" rx="30" width="218" height="238" fill="#172421"/>
+    <rect x="336" y="264" rx="20" width="78" height="78" fill="#70E1CF" opacity=".10"/>
+    <text x="375" y="318" text-anchor="middle" fill="#70E1CF" font-family="Arial, sans-serif" font-size="42" font-weight="700">Y</text>
+    <text x="336" y="420" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25">YouTube</text>
+
+    <rect x="548" y="238" rx="30" width="218" height="238" fill="#172421"/>
+    <rect x="574" y="264" rx="20" width="78" height="78" fill="#70E1CF" opacity=".10"/>
+    <text x="613" y="318" text-anchor="middle" fill="#70E1CF" font-family="Arial, sans-serif" font-size="42" font-weight="700">N</text>
+    <text x="574" y="420" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25">Netflix</text>
+
+    <rect x="786" y="238" rx="30" width="218" height="238" fill="#172421"/>
+    <rect x="812" y="264" rx="20" width="78" height="78" fill="#70E1CF" opacity=".10"/>
+    <text x="851" y="318" text-anchor="middle" fill="#70E1CF" font-family="Arial, sans-serif" font-size="42" font-weight="700">M</text>
+    <text x="812" y="420" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="25">Media</text>
+  </g>
+
+  <rect x="72" y="530" rx="24" width="932" height="112" fill="#172421" stroke="#FFFFFF" stroke-opacity=".07"/>
+  <text x="100" y="574" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="24" font-weight="700">Privacy mode</text>
+  <text x="100" y="610" fill="#B6C5C2" font-family="Arial, sans-serif" font-size="18">No launcher ads • No launcher telemetry</text>
+  <text x="954" y="590" text-anchor="end" fill="#70E1CF" font-family="Arial, sans-serif" font-size="22" font-weight="700">ON</text>
+</svg>
