@@ -7,11 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val Colors = darkColorScheme(
-    primary = Color(0xFF70E1CF),
-    secondary = Color(0xFF9BBEFF),
+    primary = NexusThemeColors.nokiaGreen,
+    secondary = Color(0xFFB8D9FF),
     background = NexusThemeColors.bottom,
     surface = NexusThemeColors.card,
-    onPrimary = Color(0xFF071411),
+    onPrimary = Color(0xFF07343B),
     onBackground = Color.White,
     onSurface = Color.White
 )
