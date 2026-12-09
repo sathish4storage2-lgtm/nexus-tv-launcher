@@ -70,7 +70,11 @@ fun NexusApp() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(NexusThemeColors.top, NexusThemeColors.bottom)))
+            .background(Brush.linearGradient(listOf(
+                NexusThemeColors.top,
+                NexusThemeColors.middle,
+                NexusThemeColors.bottom
+            )))
             .padding(horizontal = 64.dp, vertical = 44.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(28.dp)) {
@@ -101,7 +105,7 @@ private fun Header() {
         Surface(
             shape = RoundedCornerShape(14.dp),
             color = NexusThemeColors.nokiaGreen.copy(alpha = 0.16f),
-            border = BorderStroke(1.dp, NexusThemeColors.nokiaGreen.copy(alpha = 0.32f))
+            border = BorderStroke(1.dp, NexusThemeColors.nokiaGreen.copy(alpha = 0.42f))
         ) {
             Text(
                 "LOCAL",
@@ -119,7 +123,6 @@ private fun AppTile(app: TvApp) {
     val elevation by animateDpAsState(if (focused) 10.dp else 1.dp, tween(180), label = "elevation")
     val glowAlpha by animateFloatAsState(if (focused) 1f else 0f, tween(220), label = "spotlight")
 
-    // A soft focus-following halo: D-pad focus is the TV equivalent of a cursor.
     Box(
         modifier = Modifier
             .width(208.dp)
@@ -130,8 +133,8 @@ private fun AppTile(app: TvApp) {
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                NexusThemeColors.nokiaGreen.copy(alpha = 0.25f * glowAlpha),
-                                NexusThemeColors.nokiaGreen.copy(alpha = 0.09f * glowAlpha),
+                                NexusThemeColors.nokiaGreen.copy(alpha = 0.24f * glowAlpha),
+                                NexusThemeColors.nokiaGreen.copy(alpha = 0.08f * glowAlpha),
                                 Color.Transparent
                             ),
                             center = center,
@@ -155,7 +158,7 @@ private fun AppTile(app: TvApp) {
             else NexusThemeColors.card.copy(alpha = 0.88f),
             tonalElevation = elevation,
             border = if (focused) BorderStroke(2.dp, NexusThemeColors.nokiaGreen)
-            else BorderStroke(1.dp, Color.White.copy(alpha = 0.07f))
+            else BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
         ) {
             Column(
                 modifier = Modifier.padding(18.dp),
@@ -163,7 +166,7 @@ private fun AppTile(app: TvApp) {
             ) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = NexusThemeColors.nokiaGreen.copy(alpha = 0.14f),
+                    color = NexusThemeColors.nokiaGreen.copy(alpha = 0.16f),
                     modifier = Modifier.size(64.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
@@ -180,8 +183,8 @@ private fun AppTile(app: TvApp) {
 private fun PrivacyStatus() {
     Surface(
         shape = RoundedCornerShape(16.dp),
-        color = NexusThemeColors.card.copy(alpha = 0.9f),
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
+        color = NexusThemeColors.card.copy(alpha = 0.92f),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(18.dp),
@@ -198,10 +201,11 @@ private fun PrivacyStatus() {
 }
 
 object NexusThemeColors {
-    val top = Color(0xFF0B1513)
-    val bottom = Color(0xFF091013)
-    val card = Color(0xFF172421)
-    val focusCard = Color(0xFF20332E)
-    val nokiaGreen = Color(0xFF70E1CF)
-    val secondaryText = Color(0xFFB6C5C2)
+    val top = Color(0xFF176B78)
+    val middle = Color(0xFF10566A)
+    val bottom = Color(0xFF0A3B52)
+    val card = Color(0xFF1B5A68)
+    val focusCard = Color(0xFF267487)
+    val nokiaGreen = Color(0xFF8DEBD8)
+    val secondaryText = Color(0xFFD0E7E8)
 }
