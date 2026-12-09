@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -30,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -50,7 +52,7 @@ fun NexusApp() {
     val context = LocalContext.current
     val apps = remember {
         val pm = context.packageManager
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LUNCHER)
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER)
         pm.queryIntentActivities(intent, 0)
             .filter { it.activityInfo.packageName != context.packageName }
             .distinctBy { it.activityInfo.packageName }
@@ -75,7 +77,7 @@ fun NexusApp() {
             Header()
             Text("APPS", color = NexusThemeColors.secondaryText)
             LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(20.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(vertical = 12.dp)
             ) {
                 items(apps.size) { index -> AppTile(apps[index]) }
@@ -97,7 +99,7 @@ private fun Header() {
             Text("Private • Fast • Simple", color = NexusThemeColors.secondaryText)
         }
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = RoundedCornerShape(14.dp),
             color = NexusThemeColors.nokiaGreen.copy(alpha = 0.16f),
             border = BorderStroke(1.dp, NexusThemeColors.nokiaGreen.copy(alpha = 0.32f))
         ) {
@@ -114,27 +116,62 @@ private fun Header() {
 private fun AppTile(app: TvApp) {
     val context = LocalContext.current
     var focused by remember { mutableStateOf(false) }
-    val elevation by animateDpAsState(if (focused) 18.dp else 2.dp, tween(170), label = "elevation")
+    val elevation by animateDpAsState(if (focused) 10.dp else 1.dp, tween(180), label = "elevation")
+    val glowAlpha by animateFloatAsState(if (focused) 1f else 0f, tween(220), label = "spotlight")
 
-    Surface(
-        onClick = { context.startActivity(app.intent) },
-        modifier = Modifier.width(180.dp).onFocusChanged { focused = it.isFocused },
-        shape = RoundedCornerShape(24.dp),
-        color = if (focused) NexusThemeColors.focusCard else NexusThemeColors.card,
-        tonalElevation = elevation,
-        border = if (focused) BorderStroke(2.dp, NexusThemeColors.nokiaGreen) else null
-    ) {
-        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = NexusThemeColors.nokiaGreen.copy(alpha = 0.14f),
-                modifier = Modifier.size(64.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                    Text(app.label.take(1).uppercase(), color = NexusThemeColors.nokiaGreen)
+    // A soft focus-following halo: D-pad focus is the TV equivalent of a cursor.
+    Box(
+        modifier = Modifier
+            .width(208.dp)
+            .onFocusChanged { focused = it.hasFocus }
+            .drawBehind {
+                if (glowAlpha > 0.01f) {
+                    val radius = size.maxDimension * 0.72f
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                NexusThemeColors.nokiaGreen.copy(alpha = 0.25f * glowAlpha),
+                                NexusThemeColors.nokiaGreen.copy(alpha = 0.09f * glowAlpha),
+                                Color.Transparent
+                            ),
+                            center = center,
+                            radius = radius
+                        ),
+                        radius = radius,
+                        center = center
+                    )
                 }
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            onClick = { context.startActivity(app.intent) },
+            modifier = Modifier
+                .padding(horizontal = 14.dp, vertical = 10.dp)
+                .width(180.dp)
+                .onFocusChanged { focused = it.isFocused },
+            shape = RoundedCornerShape(18.dp),
+            color = if (focused) NexusThemeColors.focusCard.copy(alpha = 0.94f)
+            else NexusThemeColors.card.copy(alpha = 0.88f),
+            tonalElevation = elevation,
+            border = if (focused) BorderStroke(2.dp, NexusThemeColors.nokiaGreen)
+            else BorderStroke(1.dp, Color.White.copy(alpha = 0.07f))
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = NexusThemeColors.nokiaGreen.copy(alpha = 0.14f),
+                    modifier = Modifier.size(64.dp)
+                ) {
+                    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                        Text(app.label.take(1).uppercase(), color = NexusThemeColors.nokiaGreen)
+                    }
+                }
+                Text(app.label, maxLines = 2)
             }
-            Text(app.label, maxLines = 2)
         }
     }
 }
@@ -142,9 +179,9 @@ private fun AppTile(app: TvApp) {
 @Composable
 private fun PrivacyStatus() {
     Surface(
-        shape = RoundedCornerShape(20.dp),
-        color = NexusThemeColors.card,
-        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.07f))
+        shape = RoundedCornerShape(16.dp),
+        color = NexusThemeColors.card.copy(alpha = 0.9f),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f))
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(18.dp),
